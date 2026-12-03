@@ -1,0 +1,420 @@
+{
+  "version": "2.0.0",
+  "model": "tuned_gradient_boosting",
+  "model_label": "Gradient Boosting (tuned)",
+  "threshold": 0.07,
+  "cost_ratio": 10,
+  "sklearn_version": "1.9.1",
+  "metrics": {
+    "accuracy": 0.6748,
+    "precision": 0.1368,
+    "recall": 0.8324,
+    "f1": 0.2349,
+    "roc_auc": 0.8257,
+    "pr_auc": 0.2247,
+    "brier": 0.0509
+  },
+  "metrics_ci95": {
+    "accuracy": [
+      0.6595,
+      0.691
+    ],
+    "precision": [
+      0.1184,
+      0.1564
+    ],
+    "recall": [
+      0.7772,
+      0.8857
+    ],
+    "f1": [
+      0.2073,
+      0.2643
+    ],
+    "roc_auc": [
+      0.8045,
+      0.8469
+    ],
+    "pr_auc": [
+      0.1796,
+      0.2845
+    ],
+    "brier": [
+      0.045,
+      0.0569
+    ]
+  },
+  "confusion": {
+    "tp": 154,
+    "fp": 972,
+    "fn": 31,
+    "tn": 1927
+  },
+  "cv_pr_auc": 0.2259,
+  "cv_pr_std": 0.0379,
+  "temporal_pr_auc": 0.1668,
+  "baseline_pr_auc": 0.06,
+  "rows": 15419,
+  "fraud_rate": 0.0599,
+  "raw_features": [
+    "Age",
+    "Deductible",
+    "DriverRating",
+    "Make",
+    "AccidentArea",
+    "Fault",
+    "VehicleCategory",
+    "VehiclePrice",
+    "BasePolicy",
+    "AgeOfVehicle",
+    "AgeOfPolicyHolder",
+    "Days_Policy_Accident",
+    "Days_Policy_Claim",
+    "PastNumberOfClaims",
+    "PoliceReportFiled",
+    "WitnessPresent",
+    "AgentType",
+    "NumberOfSuppliments",
+    "AddressChange_Claim",
+    "NumberOfCars",
+    "Month",
+    "WeekOfMonth",
+    "DayOfWeek",
+    "MonthClaimed",
+    "WeekOfMonthClaimed"
+  ],
+  "choices": {
+    "Make": [
+      "Accura",
+      "BMW",
+      "Chevrolet",
+      "Dodge",
+      "Ferrari",
+      "Ford",
+      "Honda",
+      "Jaguar",
+      "Lexus",
+      "Mazda",
+      "Mecedes",
+      "Mercury",
+      "Nisson",
+      "Pontiac",
+      "Porche",
+      "Saab",
+      "Saturn",
+      "Toyota",
+      "VW"
+    ],
+    "AccidentArea": [
+      "Rural",
+      "Urban"
+    ],
+    "Fault": [
+      "Policy Holder",
+      "Third Party"
+    ],
+    "VehicleCategory": [
+      "Sedan",
+      "Sport",
+      "Utility"
+    ],
+    "VehiclePrice": [
+      "20000 to 29000",
+      "30000 to 39000",
+      "40000 to 59000",
+      "60000 to 69000",
+      "less than 20000",
+      "more than 69000"
+    ],
+    "BasePolicy": [
+      "All Perils",
+      "Collision",
+      "Liability"
+    ],
+    "AgeOfVehicle": [
+      "2 years",
+      "3 years",
+      "4 years",
+      "5 years",
+      "6 years",
+      "7 years",
+      "more than 7",
+      "new"
+    ],
+    "AgeOfPolicyHolder": [
+      "16 to 17",
+      "18 to 20",
+      "21 to 25",
+      "26 to 30",
+      "31 to 35",
+      "36 to 40",
+      "41 to 50",
+      "51 to 65",
+      "over 65"
+    ],
+    "Days_Policy_Accident": [
+      "1 to 7",
+      "15 to 30",
+      "8 to 15",
+      "more than 30",
+      "none"
+    ],
+    "Days_Policy_Claim": [
+      "15 to 30",
+      "8 to 15",
+      "more than 30"
+    ],
+    "PastNumberOfClaims": [
+      "1",
+      "2 to 4",
+      "more than 4",
+      "none"
+    ],
+    "PoliceReportFiled": [
+      "No",
+      "Yes"
+    ],
+    "WitnessPresent": [
+      "No",
+      "Yes"
+    ],
+    "AgentType": [
+      "External",
+      "Internal"
+    ],
+    "NumberOfSuppliments": [
+      "1 to 2",
+      "3 to 5",
+      "more than 5",
+      "none"
+    ],
+    "AddressChange_Claim": [
+      "1 year",
+      "2 to 3 years",
+      "4 to 8 years",
+      "no change",
+      "under 6 months"
+    ],
+    "NumberOfCars": [
+      "1 vehicle",
+      "2 vehicles",
+      "3 to 4",
+      "5 to 8",
+      "more than 8"
+    ]
+  },
+  "seen_category_policy": [
+    "Sedan|All Perils",
+    "Sedan|Collision",
+    "Sport|All Perils",
+    "Sport|Collision",
+    "Sport|Liability",
+    "Utility|All Perils",
+    "Utility|Collision",
+    "Utility|Liability"
+  ],
+  "reference": {
+    "Age": 39,
+    "Deductible": 400,
+    "DriverRating": 2,
+    "Make": "Pontiac",
+    "AccidentArea": "Urban",
+    "Fault": "Policy Holder",
+    "VehicleCategory": "Sedan",
+    "VehiclePrice": "20000 to 29000",
+    "BasePolicy": "Collision",
+    "AgeOfVehicle": "7 years",
+    "AgeOfPolicyHolder": "31 to 35",
+    "Days_Policy_Accident": "more than 30",
+    "Days_Policy_Claim": "more than 30",
+    "PastNumberOfClaims": "2 to 4",
+    "PoliceReportFiled": "No",
+    "WitnessPresent": "No",
+    "AgentType": "External",
+    "NumberOfSuppliments": "none",
+    "AddressChange_Claim": "no change",
+    "NumberOfCars": "1 vehicle",
+    "Month": "Jan",
+    "WeekOfMonth": 2,
+    "DayOfWeek": "Wednesday",
+    "MonthClaimed": "Jan",
+    "WeekOfMonthClaimed": 3
+  },
+  "demo_claims": {
+    "Fraud the model caught": {
+      "actual_fraud": 1,
+      "claim": {
+        "Age": 20,
+        "Deductible": 400,
+        "DriverRating": 2,
+        "Make": "Honda",
+        "AccidentArea": "Urban",
+        "Fault": "Policy Holder",
+        "VehicleCategory": "Sport",
+        "VehiclePrice": "more than 69000",
+        "BasePolicy": "Collision",
+        "AgeOfVehicle": "3 years",
+        "AgeOfPolicyHolder": "21 to 25",
+        "Days_Policy_Accident": "more than 30",
+        "Days_Policy_Claim": "more than 30",
+        "PastNumberOfClaims": "none",
+        "PoliceReportFiled": "No",
+        "WitnessPresent": "No",
+        "AgentType": "External",
+        "NumberOfSuppliments": "none",
+        "AddressChange_Claim": "no change",
+        "NumberOfCars": "1 vehicle",
+        "Month": "May",
+        "WeekOfMonth": 1,
+        "DayOfWeek": "Wednesday",
+        "MonthClaimed": "May",
+        "WeekOfMonthClaimed": 2
+      }
+    },
+    "Normal claim, correctly passed": {
+      "actual_fraud": 0,
+      "claim": {
+        "Age": 29,
+        "Deductible": 400,
+        "DriverRating": 4,
+        "Make": "Chevrolet",
+        "AccidentArea": "Urban",
+        "Fault": "Policy Holder",
+        "VehicleCategory": "Sport",
+        "VehiclePrice": "20000 to 29000",
+        "BasePolicy": "Liability",
+        "AgeOfVehicle": "6 years",
+        "AgeOfPolicyHolder": "31 to 35",
+        "Days_Policy_Accident": "more than 30",
+        "Days_Policy_Claim": "more than 30",
+        "PastNumberOfClaims": "2 to 4",
+        "PoliceReportFiled": "No",
+        "WitnessPresent": "No",
+        "AgentType": "External",
+        "NumberOfSuppliments": "none",
+        "AddressChange_Claim": "no change",
+        "NumberOfCars": "1 vehicle",
+        "Month": "Mar",
+        "WeekOfMonth": 2,
+        "DayOfWeek": "Tuesday",
+        "MonthClaimed": "Mar",
+        "WeekOfMonthClaimed": 2
+      }
+    },
+    "False alarm": {
+      "actual_fraud": 0,
+      "claim": {
+        "Age": 30,
+        "Deductible": 400,
+        "DriverRating": 1,
+        "Make": "Chevrolet",
+        "AccidentArea": "Urban",
+        "Fault": "Policy Holder",
+        "VehicleCategory": "Sedan",
+        "VehiclePrice": "20000 to 29000",
+        "BasePolicy": "All Perils",
+        "AgeOfVehicle": "7 years",
+        "AgeOfPolicyHolder": "31 to 35",
+        "Days_Policy_Accident": "more than 30",
+        "Days_Policy_Claim": "more than 30",
+        "PastNumberOfClaims": "2 to 4",
+        "PoliceReportFiled": "No",
+        "WitnessPresent": "No",
+        "AgentType": "External",
+        "NumberOfSuppliments": "more than 5",
+        "AddressChange_Claim": "no change",
+        "NumberOfCars": "1 vehicle",
+        "Month": "Dec",
+        "WeekOfMonth": 1,
+        "DayOfWeek": "Thursday",
+        "MonthClaimed": "Dec",
+        "WeekOfMonthClaimed": 1
+      }
+    },
+    "Fraud the model missed": {
+      "actual_fraud": 1,
+      "claim": {
+        "Age": 30,
+        "Deductible": 400,
+        "DriverRating": 4,
+        "Make": "Mazda",
+        "AccidentArea": "Urban",
+        "Fault": "Policy Holder",
+        "VehicleCategory": "Sedan",
+        "VehiclePrice": "20000 to 29000",
+        "BasePolicy": "Collision",
+        "AgeOfVehicle": "6 years",
+        "AgeOfPolicyHolder": "31 to 35",
+        "Days_Policy_Accident": "more than 30",
+        "Days_Policy_Claim": "more than 30",
+        "PastNumberOfClaims": "2 to 4",
+        "PoliceReportFiled": "No",
+        "WitnessPresent": "No",
+        "AgentType": "External",
+        "NumberOfSuppliments": "none",
+        "AddressChange_Claim": "no change",
+        "NumberOfCars": "1 vehicle",
+        "Month": "Jul",
+        "WeekOfMonth": 4,
+        "DayOfWeek": "Monday",
+        "MonthClaimed": "Jul",
+        "WeekOfMonthClaimed": 4
+      }
+    }
+  },
+  "top_features": [
+    {
+      "feature": "BasePolicy",
+      "importance": 0.123
+    },
+    {
+      "feature": "Fault",
+      "importance": 0.1149
+    },
+    {
+      "feature": "AddressChange_Claim",
+      "importance": 0.0583
+    },
+    {
+      "feature": "Deductible",
+      "importance": 0.0496
+    },
+    {
+      "feature": "Age",
+      "importance": 0.0455
+    },
+    {
+      "feature": "MonthClaimed",
+      "importance": 0.0311
+    },
+    {
+      "feature": "Month",
+      "importance": 0.0277
+    },
+    {
+      "feature": "VehicleCategory",
+      "importance": 0.0162
+    }
+  ],
+  "gains": [
+    {
+      "reviewed": "top 5%",
+      "found": 0.216
+    },
+    {
+      "reviewed": "top 10%",
+      "found": 0.33
+    },
+    {
+      "reviewed": "top 20%",
+      "found": 0.557
+    },
+    {
+      "reviewed": "top 30%",
+      "found": 0.746
+    }
+  ],
+  "data_source": "Kaggle: Vehicle Insurance Claim Fraud Detection (Shivam Bansal)",
+  "artifact": "models/model_pipeline.joblib",
+  "random_state": 42
+}

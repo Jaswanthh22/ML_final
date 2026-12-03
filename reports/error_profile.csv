@@ -1,0 +1,6 @@
+,TP,FP,FN,TN
+% policyholder at fault,96.8,99.3,100.0,58.1
+% Liability policy,0.0,0.0,16.1,53.9
+% All Perils policy,55.8,44.9,19.4,18.2
+% recent address change,5.8,4.2,0.0,2.2
+% no police + no witness,98.1,97.3,93.5,96.8

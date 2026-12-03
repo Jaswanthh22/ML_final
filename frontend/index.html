@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClaimGuard · Insurance fraud risk</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v8c0 7.7 5.1 13.6 12 15 6.9-1.4 12-7.3 12-15V7z' fill='%23ff6a3d'/%3E%3Cpath d='m10.5 16 4 4 7-8' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#dashboard">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.7 5.1 13.6 12 15 6.9-1.4 12-7.3 12-15V7z" fill="var(--accent)"/><path d="m10.5 16 4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        ClaimGuard
+      </a>
+      <nav aria-label="Main">
+        <a href="#dashboard" data-view="dashboard">Dashboard</a>
+        <a href="#score" data-view="score">Score a claim</a>
+        <a href="#about" data-view="about">About</a>
+      </nav>
+      <span id="status" class="status" role="status"><i></i><span>Connecting…</span></span>
+    </div>
+  </header>
+
+  <section id="view-dashboard">
+    <div class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Vehicle insurance · Fraud risk ranking</p>
+        <h1>Which claims should a person look at first?</h1>
+        <p class="lead">ClaimGuard ranks vehicle insurance claims by fraud risk, so investigators spend their time where it matters. It recommends a review; it never rejects a claim.</p>
+        <div class="hero-actions"><a class="btn primary" href="#score">Score a claim →</a><a class="btn ghost" href="#about">How it works</a></div>
+        <div id="tiles" class="tiles" aria-label="Test results"></div>
+      </div>
+    </div>
+
+    <main class="wrap">
+      <div class="two">
+        <article class="card">
+          <p class="kicker">01 · Ranking</p>
+          <h2>Fraud found by reviewing the riskiest claims</h2>
+          <div id="gains" class="chart"></div>
+          <p class="note">Measured on test claims the model never saw. Random review would find the same share as the share reviewed.</p>
+        </article>
+        <article class="card">
+          <p class="kicker">02 · Explainability</p>
+          <h2>What the model relies on most</h2>
+          <div id="features" class="chart"></div>
+          <p class="note">Permutation importance: PR-AUC lost when a field is shuffled. Association, not cause.</p>
+        </article>
+      </div>
+
+      <article class="card feature" id="map-card" hidden>
+        <div class="feature-head">
+          <div>
+            <p class="kicker">03 · 3D claim map</p>
+            <h2>Where fraud sits among all claims</h2>
+            <p class="map-intro">Each dot is a test claim the model never saw, placed by the inputs the model uses (compressed to 3 dimensions with PCA). Colours compare the model's decision with the recorded outcome.</p>
+          </div>
+          <p class="hint">Drag to rotate · Scroll to zoom · Hover a dot</p>
+        </div>
+        <div id="map"></div>
+        <p class="note" id="map-note"></p>
+      </article>
+
+      <article class="card">
+        <p class="kicker">04 · Evaluation</p>
+        <h2>Test results at the chosen threshold</h2>
+        <div id="confusion" class="matrix"></div>
+        <p class="note" id="threshold-note"></p>
+      </article>
+    </main>
+  </section>
+
+  <section id="view-score" hidden>
+    <div class="page-head"><div class="wrap">
+      <p class="eyebrow">Live prediction</p>
+      <h1>Score a claim</h1>
+      <p class="lead">Fill in the claim, or load a real claim from the test set, and the saved model scores it straight away.</p>
+      <div class="examples"><span>Try a real test claim</span><span id="examples"></span></div>
+    </div></div>
+    <main class="wrap">
+      <div class="score-grid">
+        <form id="form" novalidate>
+          <div id="fields"></div>
+          <div id="error" class="error" role="alert" hidden></div>
+          <button type="submit" class="btn primary wide">Score this claim</button>
+        </form>
+        <aside class="card result" aria-live="polite">
+          <div id="empty" class="empty">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="6 6"/></svg>
+            <h2>No claim scored yet</h2>
+            <p class="note">Fill in the form or load an example, then press <b>Score this claim</b>.</p>
+          </div>
+          <div id="result" hidden></div>
+        </aside>
+      </div>
+      <article class="card feature" id="score-map-card" hidden>
+        <div class="feature-head">
+          <div>
+            <p class="kicker">3D claim map</p>
+            <h2>Where this claim sits among the test claims</h2>
+            <p class="map-intro">The glowing star is the claim you scored. Nearby claims have similar answers, but the neighbourhood does not decide the score: the model also uses details the 3 axes cannot show.</p>
+          </div>
+          <p class="hint">Drag to rotate · Scroll to zoom</p>
+        </div>
+        <div id="score-map"></div>
+      </article>
+    </main>
+  </section>
+
+  <section id="view-about" hidden>
+    <div class="page-head"><div class="wrap">
+      <p class="eyebrow">Model card</p>
+      <h1>About this model</h1>
+      <p class="lead">One saved scikit-learn pipeline does everything from the raw claim to the probability, so training and serving cannot drift apart.</p>
+    </div></div>
+    <main class="wrap">
+      <article class="card">
+        <p class="kicker">Pipeline</p>
+        <h2>How a prediction is made</h2>
+        <ol class="flow">
+          <li><b>Browser</b><span>Sends the claim to <code>POST /predict</code></span></li>
+          <li><b>FastAPI</b><span>Validates every field, rejects unknown values</span></li>
+          <li><b>Features</b><span>Builds claim lag, weekend, address and evidence flags</span></li>
+          <li><b>Model</b><span>Encodes the inputs and scores with Gradient Boosting</span></li>
+          <li><b>Decision</b><span>Compares with the threshold and returns JSON</span></li>
+        </ol>
+      </article>
+      <div class="two">
+        <article class="card"><p class="kicker">Facts</p><h2>Model card</h2><div class="scroll"><table id="card"></table></div></article>
+        <article class="card"><p class="kicker">Read before use</p><h2>Limits</h2>
+          <ul class="limits">
+            <li><b>Old data.</b> Trained on 1994–1996 claims; it would need retraining before any real use.</li>
+            <li><b>A flag means "look".</b> Most flagged claims are legitimate. A flag never means guilty.</li>
+            <li><b>Hidden fraud.</b> The labels only include fraud that was discovered.</li>
+            <li><b>Fairness.</b> Sex and marital status are not used as inputs, and outcomes were audited across both.</li>
+          </ul></article>
+      </div>
+    </main>
+  </section>
+
+  <footer>
+    <div class="wrap foot">
+      <span><b>ClaimGuard</b> · Decision support only. A person reviews every flagged claim.</span>
+      <a href="/docs">API documentation →</a>
+    </div>
+  </footer>
+  <script src="/assets/claim-map.js"></script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
